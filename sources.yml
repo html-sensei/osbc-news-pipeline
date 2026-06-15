@@ -1,0 +1,61 @@
+sources:
+  - key: osun-government
+    name: Osun State Government
+    feed_url: https://www.osunstate.gov.ng/feed/
+    homepage_url: https://www.osunstate.gov.ng/
+    geography: Osun
+    topics: [government, public-service, policy]
+    reliability_tier: official
+    attribution: Attribute to Osun State Government and link to the original update.
+    poll_minutes: 60
+
+  - key: osun-defender
+    name: Osun Defender
+    feed_url: https://www.osundefender.com/feed/
+    homepage_url: https://www.osundefender.com/
+    geography: Osun
+    topics: [local-news, politics, community]
+    reliability_tier: local
+    attribution: Attribute to Osun Defender and link to the original story.
+    poll_minutes: 45
+
+  - key: premium-times
+    name: Premium Times
+    feed_url: https://www.premiumtimesng.com/feed
+    homepage_url: https://www.premiumtimesng.com/
+    geography: Nigeria
+    topics: [national, politics, investigations]
+    reliability_tier: national
+    attribution: Attribute to Premium Times and link to the original story.
+    poll_minutes: 30
+
+  - key: guardian-nigeria
+    name: The Guardian Nigeria
+    feed_url: https://guardian.ng/feed/
+    homepage_url: https://guardian.ng/
+    geography: Nigeria
+    topics: [national, business, culture]
+    reliability_tier: national
+    attribution: Attribute to The Guardian Nigeria and link to the original story.
+    poll_minutes: 30
+
+  - key: punch
+    name: Punch Newspapers
+    feed_url: https://punchng.com/feed/
+    homepage_url: https://punchng.com/
+    geography: Nigeria
+    topics: [national, metro, politics]
+    reliability_tier: national
+    attribution: Attribute to Punch Newspapers and link to the original story.
+    poll_minutes: 30
+
+  - key: ap-world
+    name: AP News World
+    feed_url: https://apnews.com/hub/world-news?output=1
+    homepage_url: https://apnews.com/hub/world-news
+    geography: Global
+    topics: [world, diplomacy, conflict]
+    reliability_tier: wire
+    attribution: Attribute to AP News and link to the original story.
+    poll_minutes: 30
+

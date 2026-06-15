@@ -1,0 +1,17 @@
+{
+  "name": "osbc-news-pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OSBC editorial news sourcing pipeline for attributed WordPress draft briefs.",
+  "scripts": {
+    "ingest": "node src/cli.mjs ingest",
+    "score": "node src/cli.mjs score",
+    "draft": "node src/cli.mjs draft",
+    "dry-run": "node src/cli.mjs dry-run",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
