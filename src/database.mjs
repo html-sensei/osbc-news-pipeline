@@ -27,6 +27,7 @@ export function migrate(db) {
       dedupe_hash TEXT NOT NULL,
       reliability_score INTEGER NOT NULL DEFAULT 0,
       engagement_score INTEGER NOT NULL DEFAULT 0,
+      attention_score INTEGER NOT NULL DEFAULT 0,
       total_score INTEGER NOT NULL DEFAULT 0,
       status TEXT NOT NULL DEFAULT 'candidate',
       wordpress_post_id INTEGER,
@@ -37,6 +38,11 @@ export function migrate(db) {
     CREATE INDEX IF NOT EXISTS idx_items_status_score ON items(status, total_score DESC);
     CREATE INDEX IF NOT EXISTS idx_items_geography_score ON items(geography, total_score DESC);
   `);
+
+  const columns = db.prepare('PRAGMA table_info(items)').all().map((column) => column.name);
+  if (!columns.includes('attention_score')) {
+    db.exec('ALTER TABLE items ADD COLUMN attention_score INTEGER NOT NULL DEFAULT 0');
+  }
 }
 
 export function upsertItem(db, item) {
@@ -44,11 +50,11 @@ export function upsertItem(db, item) {
     INSERT INTO items (
       id, source_key, source_name, source_url, geography, topics_json, reliability_tier,
       original_url, title, description, published_at, fetched_at, normalized_title, dedupe_hash,
-      reliability_score, engagement_score, total_score, status, editor_notes
+      reliability_score, engagement_score, attention_score, total_score, status, editor_notes
     ) VALUES (
       :id, :source_key, :source_name, :source_url, :geography, :topics_json, :reliability_tier,
       :original_url, :title, :description, :published_at, :fetched_at, :normalized_title, :dedupe_hash,
-      :reliability_score, :engagement_score, :total_score, :status, :editor_notes
+      :reliability_score, :engagement_score, :attention_score, :total_score, :status, :editor_notes
     )
     ON CONFLICT(id) DO UPDATE SET
       title = excluded.title,
@@ -57,6 +63,7 @@ export function upsertItem(db, item) {
       fetched_at = excluded.fetched_at,
       reliability_score = excluded.reliability_score,
       engagement_score = excluded.engagement_score,
+      attention_score = excluded.attention_score,
       total_score = excluded.total_score,
       editor_notes = excluded.editor_notes
   `).run(item);
@@ -75,6 +82,7 @@ export function updateScores(db, item) {
     UPDATE items
     SET reliability_score = :reliability_score,
         engagement_score = :engagement_score,
+        attention_score = :attention_score,
         total_score = :total_score,
         status = :status,
         editor_notes = :editor_notes
@@ -83,6 +91,7 @@ export function updateScores(db, item) {
     id: item.id,
     reliability_score: item.reliability_score,
     engagement_score: item.engagement_score,
+    attention_score: item.attention_score || 0,
     total_score: item.total_score,
     status: item.status,
     editor_notes: item.editor_notes

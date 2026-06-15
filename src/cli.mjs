@@ -61,8 +61,12 @@ function dryRun(settings, db) {
       id: item.id,
       geography: item.geography,
       score: item.total_score,
+      attention_score: payload.attention_score,
       title: payload.title,
+      hook: payload.hook,
       excerpt: payload.excerpt,
+      quick_read: payload.quick_read,
+      why_it_matters: payload.why_it_matters,
       source: item.original_url
     }, null, 2));
   }

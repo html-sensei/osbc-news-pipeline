@@ -27,6 +27,7 @@ export function normalizeFeedItem(source, rawItem, fetchedAt = new Date()) {
     dedupe_hash: dedupeHash,
     reliability_score: 0,
     engagement_score: 0,
+    attention_score: 0,
     total_score: 0,
     status: 'candidate',
     editor_notes: ''

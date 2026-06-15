@@ -59,3 +59,32 @@ sources:
     attribution: Attribute to AP News and link to the original story.
     poll_minutes: 30
 
+  - key: techcabal
+    name: TechCabal
+    feed_url: https://techcabal.com/feed/
+    homepage_url: https://techcabal.com/
+    geography: Nigeria
+    topics: [tech, startups, money, internet-culture]
+    reliability_tier: national
+    attribution: Attribute to TechCabal and link to the original story.
+    poll_minutes: 30
+
+  - key: notjustok
+    name: NotJustOk
+    feed_url: https://notjustok.com/feed/
+    homepage_url: https://notjustok.com/
+    geography: Nigeria
+    topics: [music, afrobeats, entertainment, youth-culture]
+    reliability_tier: culture
+    attribution: Attribute to NotJustOk and link to the original story.
+    poll_minutes: 30
+
+  - key: complete-sports
+    name: Complete Sports
+    feed_url: https://www.completesports.com/feed/
+    homepage_url: https://www.completesports.com/
+    geography: Nigeria
+    topics: [sports, football, super-eagles, youth-culture]
+    reliability_tier: sports
+    attribution: Attribute to Complete Sports and link to the original story.
+    poll_minutes: 30

@@ -11,7 +11,8 @@ function item(id, geography, total_score = 70) {
     reliability_tier: geography === 'Global' ? 'wire' : 'official',
     published_at: '2026-06-15T10:00:00.000Z',
     original_url: `https://example.com/${id}`,
-    source_name: 'Example',
+    source_key: id,
+    source_name: 'Example ' + id,
     total_score,
     status: 'scored'
   };
